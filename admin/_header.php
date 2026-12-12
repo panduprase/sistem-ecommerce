@@ -1,0 +1,2 @@
+<?php require_once __DIR__.'/../includes/functions.php';require_admin();$pageTitle=$pageTitle??'Admin';require __DIR__.'/../includes/header.php';?>
+<div class="admin-layout"><aside class="sidebar"><a href="index.php">Dashboard</a><a href="products.php">Kelola Produk & Stok</a><a href="categories.php">Kategori</a><a href="orders.php">Kelola Pesanan</a><a href="users.php">Pelanggan</a><a href="settings.php">Pengaturan Toko</a></aside><section>

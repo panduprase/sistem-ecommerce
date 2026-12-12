@@ -1,0 +1,4 @@
+<?php
+require_once __DIR__.'/../includes/functions.php';require_admin();verify_csrf();
+if($_SERVER['REQUEST_METHOD']==='POST'){foreach(['store_name','shipping_cost'] as $key){$value=trim($_POST[$key]??'');$s=db()->prepare('INSERT INTO settings(setting_key,setting_value) VALUES(?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');$s->execute([$key,$value]);}flash('success','Pengaturan disimpan.');redirect('/admin/settings.php');}
+$pageTitle='Pengaturan';require __DIR__.'/_header.php';?><h1>Pengaturan Toko</h1><div class="panel"><form method="post"><?= csrf_field() ?><label>Nama toko</label><input name="store_name" value="<?= e(setting('store_name','PanzShop')) ?>"><label>Ongkos kirim default (Rp)</label><input type="number" min="0" name="shipping_cost" value="<?= e(setting('shipping_cost','10000')) ?>"><button class="btn">Simpan Pengaturan</button></form></div><?php require __DIR__.'/_footer.php';?>

@@ -1,0 +1,3 @@
+<?php
+require_once __DIR__.'/../includes/functions.php';require_admin();
+$users=db()->query("SELECT id,name,email,phone,role,created_at FROM users ORDER BY created_at DESC")->fetchAll();$pageTitle='Pelanggan';require __DIR__.'/_header.php';?><h1>Data Pengguna</h1><div class="table-wrap"><table><tr><th>Nama</th><th>Email</th><th>Telepon</th><th>Role</th><th>Bergabung</th></tr><?php foreach($users as $u):?><tr><td><?= e($u['name']) ?></td><td><?= e($u['email']) ?></td><td><?= e($u['phone']) ?></td><td><?= e($u['role']) ?></td><td><?= e($u['created_at']) ?></td></tr><?php endforeach;?></table></div><?php require __DIR__.'/_footer.php';?>
